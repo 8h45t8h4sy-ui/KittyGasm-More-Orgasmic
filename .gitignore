@@ -1,0 +1,7 @@
+/target
+**/*.rs.bk
+
+
+launcher/CnfLauncher/bin/
+launcher/CnfLauncher/obj/
+launcher/CnfLauncher/publish/

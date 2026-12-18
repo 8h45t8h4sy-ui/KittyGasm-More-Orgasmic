@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>CnfLauncher</AssemblyName>
+    <Version>2.1.3</Version>
+    <Product>KittyGasm-More Orgasmic</Product>
+    <AssemblyTitle>GTA VI — KittyGasm-More Orgasmic</AssemblyTitle>
+    <ApplicationIcon Condition="Exists('app.ico')">app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <!-- Release builds carry no build-machine paths: no debug symbols, and any source path mapped to a neutral name. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=CnfLauncher</PathMap>
+  </PropertyGroup>
+  <!-- Embedded MIT WrongGPU model converter + Preset F map (310.7 through 310.9.16); zero NVIDIA binaries -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\wronggpu-convert.exe" />
+    <EmbeddedResource Include="Resources\preset-F.v1.map.json" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,190 @@
+<Window x:Class="CnfLauncher.GameSetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KittyGasm-More Orgasmic — Game Setup"
+        Width="600"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        AllowDrop="True"
+        Drop="Window_Drop"
+        DragOver="Window_DragOver"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="PillBlack" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#202331" Offset="0"/>
+            <GradientStop Color="#12141E" Offset="0.45"/>
+            <GradientStop Color="#0A0B11" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="PillGold" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FDE047" Offset="0"/>
+            <GradientStop Color="#F59E0B" Offset="0.48"/>
+            <GradientStop Color="#D97706" Offset="0.8"/>
+            <GradientStop Color="#FEF08A" Offset="1"/>
+        </LinearGradientBrush>
+
+        <Style x:Key="PathBox" TargetType="TextBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="CaretBrush" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="SelectionBrush" Value="#F97316"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="2,0"/>
+        </Style>
+
+        <Style x:Key="PathPill" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BgControl}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="17"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="12,0,6,0"/>
+        </Style>
+    </Window.Resources>
+
+    <!-- Margin leaves room for the drop shadow on the transparent window -->
+    <Border x:Name="Card"
+            Margin="18"
+            Background="{StaticResource PillGold}"
+            BorderBrush="#040508"
+            BorderThickness="4"
+            CornerRadius="34"
+            Padding="6"
+            MouseLeftButtonDown="Card_MouseLeftButtonDown">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="24" ShadowDepth="5" Opacity="0.7"/>
+        </Border.Effect>
+
+        <Border Background="{StaticResource PillBlack}"
+                BorderBrush="#040508"
+                BorderThickness="3"
+                CornerRadius="28"
+                Padding="24,18,24,20">
+            <StackPanel>
+                <!-- Header -->
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="🐾  Set Up Your Game"
+                                   FontSize="19" FontWeight="ExtraBold"
+                                   Foreground="#FDE047"/>
+                        <TextBlock Text="Point KittyGasm-More Orgasmic at your own copy of GTA VI. You only need to do this once."
+                                   FontSize="11.5"
+                                   Foreground="{StaticResource TextMuted}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,3,12,0"/>
+                    </StackPanel>
+                    <Button x:Name="CloseDot"
+                            Grid.Column="1"
+                            Content="✕"
+                            VerticalAlignment="Top"
+                            Style="{StaticResource WindowCloseDotButton}"
+                            ToolTip="Close"
+                            Click="Cancel_Click"/>
+                </Grid>
+
+                <Border Height="1" Background="#1F2A3E" Margin="0,0,0,14"/>
+
+                <!-- Game folder -->
+                <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="GAME FOLDER" Style="{StaticResource FieldLabel}"/>
+                    <TextBlock x:Name="FolderMark" Grid.Column="1" FontSize="10.5" FontWeight="Bold" Margin="0,0,4,3"/>
+                </Grid>
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="FolderPill" Style="{StaticResource PathPill}">
+                        <TextBox x:Name="FolderBox"
+                                 Style="{StaticResource PathBox}"
+                                 ToolTip="The folder holding game_scarlett_master.exe and the game's .rpf files"
+                                 TextChanged="Path_TextChanged"/>
+                    </Border>
+                    <Button x:Name="BrowseFolderButton"
+                            Grid.Column="2"
+                            Content="📁  Browse…"
+                            Style="{StaticResource SecondaryButton}"
+                            Padding="14,7"
+                            Click="BrowseFolder_Click"/>
+                </Grid>
+
+                <!-- Game executable -->
+                <Grid Margin="0,0,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="GAME EXECUTABLE" Style="{StaticResource FieldLabel}"/>
+                    <TextBlock x:Name="ExeMark" Grid.Column="1" FontSize="10.5" FontWeight="Bold" Margin="0,0,4,3"/>
+                </Grid>
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="ExePill" Style="{StaticResource PathPill}">
+                        <TextBox x:Name="ExeBox"
+                                 Style="{StaticResource PathBox}"
+                                 ToolTip="Usually game_scarlett_master.exe inside the game folder"
+                                 TextChanged="Path_TextChanged"/>
+                    </Border>
+                    <Button x:Name="BrowseExeButton"
+                            Grid.Column="2"
+                            Content="🎮  Browse…"
+                            Style="{StaticResource SecondaryButton}"
+                            Padding="14,7"
+                            Click="BrowseExe_Click"/>
+                </Grid>
+
+                <TextBlock Text="Tip: pick the folder first — the executable fills in automatically. You can also drag a folder or .exe onto this window."
+                           FontSize="10.5"
+                           Foreground="#64748B"
+                           TextWrapping="Wrap"
+                           Margin="2,0,2,12"/>
+
+                <!-- Status pill -->
+                <Border x:Name="StatusPill"
+                        CornerRadius="14"
+                        Padding="12,7"
+                        BorderThickness="1"
+                        Margin="0,0,0,16">
+                    <TextBlock x:Name="StatusText" FontSize="11.5" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                </Border>
+
+                <!-- Actions -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="CancelButton"
+                            Content="Quit"
+                            Style="{StaticResource SecondaryButton}"
+                            Padding="18,9"
+                            Margin="0,0,8,0"
+                            IsCancel="True"
+                            Click="Cancel_Click"/>
+                    <Button x:Name="SaveButton"
+                            Content="Save &amp; Continue  ▶"
+                            Style="{StaticResource PrimaryButton}"
+                            Padding="20,9"
+                            FontSize="14"
+                            IsDefault="True"
+                            Click="Save_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Border>
+</Window>

@@ -1,0 +1,5 @@
+# The replacement shaders a release ships, one program per line (hash.stage, as in shaders/replace).
+# Every other replacement is retired: the translator makes that program natively. tools/package-release.ps1
+# ships exactly these (each with its heap-2097152 twin), whatever the previous release held.
+# A program added here needs its source and interface in shaders/replace.
+926c46bab3b86bd6.compute

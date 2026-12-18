@@ -1,0 +1,30 @@
+KittyGasm-More Orgasmic v0.0.1 - FULL package (first install)
+
+No game files are included. You need your own legally owned copy of the game.
+
+1. Extract this zip anywhere (for example C:\Games\). It makes a KittyGasm-More-Orgasmic folder.
+2. Open KittyGasm-More-Orgasmic\CnfLauncher.exe.
+3. The Game Setup window opens first: pick your game folder (the one with
+   game_scarlett_master.exe). The executable fills in automatically. Save & Continue.
+4. Click "Auto" in the launcher (or accept first-run Auto-Configure) to detect your
+   CPU, GPU, VRAM, and display and pick a Console Profile for it (Low-End, Series S,
+   Series X, PS5 Pro or Cinematic). The Ray Tracing Level box sets the ray-tracing rows.
+5. AMD FSR (upscaling, frame generation, and FSR Ray Regeneration): if FSR is picked
+   and AMD's files are not installed yet, the launcher offers "Get AMD FSR" directly
+   from AMD's own GitHub (SHA-256 verified).
+6. Intel XeSS frame generation (any GPU): pick Intel XeSS 2x/3x/4x under Frame
+   Generation; the launcher offers "Get Intel XeSS" from Intel's own GitHub.
+7. DLSS 5 Neural Rendering, Model M, Ray Reconstruction & DLSS-G on AMD RX 7000/9000:
+   open the purple "DLSS" pill in the launcher to configure or auto-import DLLs from
+   any installed DLSS game folder.
+8. A GPU with DirectX Raytracing 1.1 is required (RX 6000 or newer, RTX 20 series or newer,
+   Intel Arc). Cards without it are refused at start with a message.
+9. Async Compute (On/Off) slider: Off by default. Steps above Default turn it on,
+   experimentally, where your GPU and CPU can run it; it is locked off otherwise.
+10. Press Play in the launcher. The first launch builds the shader cache and takes a while.
+
+Updating or reverting later:
+- Use the Update (refresh) button to install the latest release.
+- Use the Version History (clock-back) button next to Update to switch or revert to any
+  previous GitHub release at any time. Your game files, saves, settings, and shader cache
+  are never touched.

@@ -1,0 +1,34 @@
+diff --git a/windows/src/core/nr_graph.cpp b/windows/src/core/nr_graph.cpp
+index 851d4e1..57f14b8 100644
+--- a/windows/src/core/nr_graph.cpp
++++ b/windows/src/core/nr_graph.cpp
+@@ -5222,6 +5222,7 @@ int main(int argc, char** argv) try {
+     auto& voff = S.voff; auto& missing = S.missing; auto& runner = S.runner;
+     auto& steps = S.steps; auto& x_src = S.x_src; auto& run = S.run;
+     auto& reader_tokens = S.reader_tokens;
++    auto& vit_first = S.vit_first; auto& vit_last = S.vit_last; auto& vit_last_layer = S.vit_last_layer; (void)vit_first;
+     auto& persist_err = S.persist_err;
+     const bool host_boundary = S.host_boundary;
+     auto& in_w = S.in_w; auto& in_h = S.in_h;
+diff --git a/windows/src/pe/nr_pe_session.cpp b/windows/src/pe/nr_pe_session.cpp
+index 635801a..1eb8c8b 100644
+--- a/windows/src/pe/nr_pe_session.cpp
++++ b/windows/src/pe/nr_pe_session.cpp
+@@ -123,8 +123,15 @@ double mb(uint64_t bytes) { return double(bytes) / (1 << 20); }
+ // Headroom left for the game after a build, and the levels at which a running
+ // network steps aside. The gap between the two is the hysteresis that keeps a
+ // build from being made and dropped on alternate seconds.
+-constexpr uint64_t kVramReserve = 1024ull << 20, kCommitReserve = 3072ull << 20;
+-constexpr uint64_t kVramLow = 384ull << 20, kCommitLow = 1536ull << 20;
++// KittyGasm 2.0: the video memory margins can be set (NR_VRAM_RESERVE_MB, NR_VRAM_LOW_MB) for a host that
++// caps its own card memory (larp --card-budget), where the game cannot grow into the network's room.
++static uint64_t mb_env(const char* name, uint64_t fallback_mb) {
++    const char* e = std::getenv(name);
++    const long v = e && *e ? std::strtol(e, nullptr, 10) : -1;
++    return (v >= 0 && v <= 8192 ? uint64_t(v) : fallback_mb) << 20;
++}
++static const uint64_t kVramReserve = mb_env("NR_VRAM_RESERVE_MB", 1024), kCommitReserve = 3072ull << 20;
++static const uint64_t kVramLow = mb_env("NR_VRAM_LOW_MB", 384), kCommitLow = 1536ull << 20;
+ 
+ }  // namespace
+ 

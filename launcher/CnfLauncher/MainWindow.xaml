@@ -1,0 +1,771 @@
+<Window x:Class="CnfLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GTA VI — KittyGasm-More Orgasmic v0.0.1"
+        Width="660" Height="946"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="CatBlack" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#202331" Offset="0"/>
+            <GradientStop Color="#12141E" Offset="0.45"/>
+            <GradientStop Color="#0A0B11" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="GoldRim" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FDE047" Offset="0"/>
+            <GradientStop Color="#F59E0B" Offset="0.48"/>
+            <GradientStop Color="#D97706" Offset="0.8"/>
+            <GradientStop Color="#FEF08A" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BowRed" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FB7185" Offset="0"/>
+            <GradientStop Color="#E11D48" Offset="0.55"/>
+            <GradientStop Color="#9F1239" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- Synced Simpsons Kit-Cat Klock ticking eyes + swinging tail -->
+        <Storyboard x:Key="KitCatClockTick" RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetName="LeftPupilShift"
+                             Storyboard.TargetProperty="X"
+                             From="-10" To="10" Duration="0:0:0.95">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="RightPupilShift"
+                             Storyboard.TargetProperty="X"
+                             From="-10" To="10" Duration="0:0:0.95">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="TailSwing"
+                             Storyboard.TargetProperty="Angle"
+                             From="-19" To="19" Duration="0:0:0.95">
+                <DoubleAnimation.EasingFunction>
+                    <SineEase EasingMode="EaseInOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+    </Window.Resources>
+
+    <Canvas x:Name="RootCanvas" Width="660" Height="946" Background="{x:Null}">
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!--  SWINGING PENDULUM CAT TAIL (anchored under the belly)         -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <Canvas Canvas.Left="330" Canvas.Top="810" Panel.ZIndex="1">
+            <Canvas.RenderTransform>
+                <RotateTransform x:Name="TailSwing" Angle="-19" CenterX="0" CenterY="0"/>
+            </Canvas.RenderTransform>
+            <Path Data="M -11,-8 C -16,38 -20,74 4,94 C 24,110 46,100 42,80 C 39,65 21,67 16,78 C 12,86 0,80 -2,58 C -3,36 8,16 11,-8 Z"
+                  Fill="{StaticResource CatBlack}"
+                  Stroke="#040508"
+                  StrokeThickness="4.5"
+                  StrokeLineJoin="Round">
+                <Path.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="14" ShadowDepth="4" Opacity="0.55"/>
+                </Path.Effect>
+            </Path>
+            <!-- Glossy highlight on tail -->
+            <Path Data="M -4,8 C -8,40 -10,68 4,84"
+                  Stroke="#353B52" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0.65"/>
+        </Canvas>
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!--  KITTY BODY + FEET + GOLDEN CLOCK-FACE BELLY                   -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- Little cat feet peeking out at the bottom corners -->
+        <Grid Canvas.Left="88" Canvas.Top="790" Width="88" Height="42" Panel.ZIndex="2" MouseLeftButtonDown="DragZone_MouseLeftButtonDown">
+            <Border Background="{StaticResource CatBlack}" BorderBrush="#040508" BorderThickness="4.5" CornerRadius="22"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,7">
+                <Border Width="3" Height="11" Background="#475569" CornerRadius="2" Margin="6,0"/>
+                <Border Width="3" Height="13" Background="#475569" CornerRadius="2" Margin="6,0"/>
+                <Border Width="3" Height="11" Background="#475569" CornerRadius="2" Margin="6,0"/>
+            </StackPanel>
+        </Grid>
+        <Grid Canvas.Left="484" Canvas.Top="790" Width="88" Height="42" Panel.ZIndex="2" MouseLeftButtonDown="DragZone_MouseLeftButtonDown">
+            <Border Background="{StaticResource CatBlack}" BorderBrush="#040508" BorderThickness="4.5" CornerRadius="22"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,7">
+                <Border Width="3" Height="11" Background="#475569" CornerRadius="2" Margin="6,0"/>
+                <Border Width="3" Height="13" Background="#475569" CornerRadius="2" Margin="6,0"/>
+                <Border Width="3" Height="11" Background="#475569" CornerRadius="2" Margin="6,0"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Main Jet-Black Cat Torso -->
+        <Border Canvas.Left="30" Canvas.Top="186" Width="600" Height="634"
+                Panel.ZIndex="3"
+                Background="{StaticResource CatBlack}"
+                BorderBrush="#040508"
+                BorderThickness="5"
+                CornerRadius="54"
+                MouseLeftButtonDown="DragZone_MouseLeftButtonDown">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" BlurRadius="26" ShadowDepth="6" Opacity="0.72"/>
+            </Border.Effect>
+
+            <Grid>
+                <!-- Subtle Simpsons/Vice neon inner trim along the cat torso -->
+                <Border Margin="5" CornerRadius="48" BorderBrush="#2A2F42" BorderThickness="1.5" IsHitTestVisible="False"/>
+
+                <!-- Little drag hint on top-left shoulder -->
+                <TextBlock Text="⋮⋮ drag kitty"
+                           HorizontalAlignment="Left" VerticalAlignment="Top"
+                           Margin="28,17,0,0" FontSize="10.5" FontWeight="SemiBold"
+                           Foreground="#64748B" IsHitTestVisible="False"/>
+
+                <!-- ══════════════════════════════════════════════════════ -->
+                <!--  GOLDEN CLOCK-FACE BELLY (holds all pre-play settings) -->
+                <!-- ══════════════════════════════════════════════════════ -->
+                <Border Margin="22,42,22,22"
+                        Background="{StaticResource GoldRim}"
+                        BorderBrush="#040508"
+                        BorderThickness="4.5"
+                        CornerRadius="42"
+                        Padding="8">
+                    <Grid>
+                        <!-- 12 Clock-face tick marks on the gold bezel -->
+                        <Border Width="28" Height="4" Background="#040508" CornerRadius="2" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,-6,0,0" IsHitTestVisible="False"/>
+                        <Border Width="28" Height="4" Background="#040508" CornerRadius="2" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-6" IsHitTestVisible="False"/>
+                        <Border Width="4" Height="28" Background="#040508" CornerRadius="2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-6,0,0,0" IsHitTestVisible="False"/>
+                        <Border Width="4" Height="28" Background="#040508" CornerRadius="2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-6,0" IsHitTestVisible="False"/>
+
+                        <!-- Inner Belly Clock Dial (dark slate for crisp readability) -->
+                        <Border Background="#0E131F"
+                                BorderBrush="#040508"
+                                BorderThickness="3"
+                                CornerRadius="34"
+                                Padding="18,14,18,14">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Belly Header -->
+                                <Grid Grid.Row="0" Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock Text="GTA VI — KittyGasm-More Orgasmic v0.0.1"
+                                                   FontSize="16.5" FontWeight="ExtraBold"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Margin="0,0,8,0"
+                                                   Foreground="#FDE047"/>
+                                        <TextBlock x:Name="BuildInfoText"
+                                                   Text="Loading build info..."
+                                                   FontSize="10.5"
+                                                   Foreground="{StaticResource TextMuted}"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Margin="0,2,8,0"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border x:Name="UpdateBadge"
+                                                Visibility="Collapsed"
+                                                Background="#3B2F0B" BorderBrush="#FDE047" BorderThickness="1"
+                                                CornerRadius="12" Padding="8,4" Margin="0,0,6,0"
+                                                Cursor="Hand"
+                                                MouseLeftButtonUp="UpdateBadge_Click"
+                                                ToolTip="A newer version is available on GitHub — click to update">
+                                            <TextBlock x:Name="UpdateBadgeText" Text="★ Update" FontSize="11" FontWeight="Bold" Foreground="#FDE047"/>
+                                        </Border>
+                                        <Button x:Name="AutoConfigButton"
+                                                Content="✦ Auto"
+                                                FontSize="11"
+                                                FontWeight="SemiBold"
+                                                Foreground="#93C5FD"
+                                                Background="#14233A"
+                                                BorderBrush="#2D4A73"
+                                                BorderThickness="1"
+                                                Padding="8,4"
+                                                Margin="0,0,5,0"
+                                                Cursor="Hand"
+                                                ToolTip="Detect CPU, GPU, VRAM &amp; monitor and apply optimal settings"
+                                                Click="AutoConfigButton_Click">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="bd"
+                                                            Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            CornerRadius="12"
+                                                            Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="bd" Property="Background" Value="#1E3A5F"/>
+                                                            <Setter TargetName="bd" Property="BorderBrush" Value="#60A5FA"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsEnabled" Value="False">
+                                                            <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Button x:Name="DlssButton"
+                                                Content="✦ DLSS"
+                                                FontSize="11"
+                                                FontWeight="SemiBold"
+                                                Foreground="#D8B4FE"
+                                                Background="#221738"
+                                                BorderBrush="#5B3A8C"
+                                                BorderThickness="1"
+                                                Padding="9,4"
+                                                Margin="0,0,6,0"
+                                                Cursor="Hand"
+                                                ToolTip="Configure DLSS 5 Neural Rendering (DLSS5NR) and Ray Reconstruction / Ray Regeneration (AMD FSR-RR &amp; WrongGPU)"
+                                                Click="DlssButton_Click">
+                                            <Button.Template>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="bd"
+                                                            Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            CornerRadius="12"
+                                                            Padding="{TemplateBinding Padding}">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="bd" Property="Background" Value="#312052"/>
+                                                            <Setter TargetName="bd" Property="BorderBrush" Value="#C084FC"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsEnabled" Value="False">
+                                                            <Setter TargetName="bd" Property="Opacity" Value="0.45"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Button.Template>
+                                        </Button>
+                                        <Border x:Name="GameStatusPill"
+                                                Background="#132A1F" BorderBrush="#1F5137" BorderThickness="1"
+                                                CornerRadius="12" Padding="10,4"
+                                                Cursor="Hand"
+                                                ToolTip="Click to change the game folder / executable"
+                                                MouseLeftButtonDown="GameStatusPill_Click">
+                                            <TextBlock x:Name="GameStatusText" Text="✓ Game Ready" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource AccentGreen}"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Settings Grid inside the Belly -->
+                                <StackPanel Grid.Row="1">
+                                    <Border Height="1" Background="#1F2A3E" Margin="0,0,0,7"/>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="14"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Row 0 -->
+                                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,6">
+                                            <TextBlock Text="WINDOW / DISPLAY MODE" Style="{StaticResource FieldLabel}"/>
+                                            <ComboBox x:Name="DisplayModeBox" Style="{StaticResource DarkComboBox}">
+                                                <ComboBoxItem Tag="borderless" Content="Borderless Fullscreen"/>
+                                                <ComboBoxItem Tag="windowed" Content="Windowed"/>
+                                                <ComboBoxItem Tag="fullscreen" Content="Exclusive Fullscreen"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,6">
+                                            <TextBlock Text="RESOLUTION" Style="{StaticResource FieldLabel}"/>
+                                            <ComboBox x:Name="ResolutionBox" Style="{StaticResource DarkComboBox}">
+                                                <ComboBoxItem Tag="2560x1440" Content="2560 × 1440 (1440p)"/>
+                                                <ComboBoxItem Tag="3440x1440" Content="3440 × 1440 (21:9 Ultrawide)"/>
+                                                <ComboBoxItem Tag="5120x1440" Content="5120 × 1440 (32:9 Super Ultrawide)"/>
+                                                <ComboBoxItem Tag="3840x2160" Content="3840 × 2160 (4K)"/>
+                                                <ComboBoxItem Tag="1920x1080" Content="1920 × 1080 (1080p)"/>
+                                                <ComboBoxItem Tag="1664x936" Content="1664 × 936"/>
+                                                <ComboBoxItem Tag="1280x720" Content="1280 × 720 (720p)"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <!-- Row 1 -->
+                                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,6">
+                                            <TextBlock Text="FRAME RATE CAP" Style="{StaticResource FieldLabel}"/>
+                                            <ComboBox x:Name="FrameRateBox" Style="{StaticResource DarkComboBox}">
+                                                <ComboBoxItem Tag="30" Content="30 FPS"/>
+                                                <ComboBoxItem Tag="40" Content="40 FPS (120Hz VRR)"/>
+                                                <ComboBoxItem Tag="60" Content="60 FPS (Recommended)"/>
+                                                <ComboBoxItem Tag="120" Content="120 FPS"/>
+                                                <ComboBoxItem Tag="240" Content="240 FPS (Uncapped)"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,6">
+                                            <TextBlock Text="UPSCALER &amp; ANTI-ALIASING" Style="{StaticResource FieldLabel}"/>
+                                            <ComboBox x:Name="UpscalerBox" Style="{StaticResource DarkComboBox}" SelectionChanged="UpscalerBox_SelectionChanged">
+                                                <ComboBoxItem Tag="fsr:native" Content="FSR 4 Native AA (100% + ML)"/>
+                                                <ComboBoxItem Tag="fsr:ultra quality" Content="FSR 4 Ultra Quality (77%)"/>
+                                                <ComboBoxItem Tag="fsr:quality" Content="FSR 4 Quality (67%)"/>
+                                                <ComboBoxItem Tag="fsr:balanced" Content="FSR 4 Balanced (58%)"/>
+                                                <ComboBoxItem Tag="fsr:performance" Content="FSR 4 Performance (50%)"/>
+                                                <ComboBoxItem Tag="fsr3:quality" Content="FSR 3.1 Quality (67% · Fast)"/>
+                                                <ComboBoxItem Tag="fsr3:balanced" Content="FSR 3.1 Balanced (58% · Fast)"/>
+                                                <ComboBoxItem Tag="fsr3:performance" Content="FSR 3.1 Performance (50% · Fast)"/>
+                                                <ComboBoxItem Tag="fsr4:native" Content="FSR 4.1 Native AA (100% · Sharp)"/>
+                                                <ComboBoxItem Tag="fsr4:quality" Content="FSR 4.1 Quality (67% · Sharp)"/>
+                                                <ComboBoxItem Tag="fsr4:balanced" Content="FSR 4.1 Balanced (58% · Sharp)"/>
+                                                <ComboBoxItem Tag="fsr4:performance" Content="FSR 4.1 Performance (50% · Sharp)"/>
+                                                <ComboBoxItem Tag="off:1/1" Content="Off — Native 100% + TAA"/>
+                                                <ComboBoxItem Tag="off:2/3" Content="Off — Console 2/3 + TAA"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <!-- Row 2 -->
+                                        <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,6">
+                                            <TextBlock Text="FRAME GENERATION" Style="{StaticResource FieldLabel}"/>
+                                            <ComboBox x:Name="FrameGenBox" Style="{StaticResource DarkComboBox}" SelectionChanged="FrameGenBox_SelectionChanged">
+                                                <ComboBoxItem Tag="off" Content="Off (Native Frames)"/>
+                                                <ComboBoxItem Tag="fsr2x" Content="AMD FSR 2x Frame Gen"/>
+                                                <ComboBoxItem Tag="xess2x" Content="Intel XeSS 2x Frame Gen"/>
+                                                <ComboBoxItem Tag="xess3x" Content="Intel XeSS 3x Frame Gen (Test)"/>
+                                                <ComboBoxItem Tag="xess4x" Content="Intel XeSS 4x Frame Gen (Test)"/>
+                                                <ComboBoxItem Tag="dlss2x" Content="DLSS 2x Frame Gen (d4r)"/>
+                                                <ComboBoxItem Tag="dlss3x" Content="DLSS 3x Frame Gen (d4r)"/>
+                                                <ComboBoxItem Tag="dlss4x" Content="DLSS 4x Frame Gen (d4r)"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <!-- Row 3 -->
+                                        <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,0,6">
+                                            <TextBlock Text="INPUT PROFILE" Style="{StaticResource FieldLabel}"/>
+                                            <ComboBox x:Name="ControlsBox" Style="{StaticResource DarkComboBox}">
+                                                <ComboBoxItem Tag="controller" Content="Controller (Pad Only)"/>
+                                                <ComboBoxItem Tag="auto" Content="Auto (Pad + KB/M)"/>
+                                                <ComboBoxItem Tag="mnk" Content="Mouse &amp; Keyboard"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,6">
+                                            <TextBlock Text="CONSOLE PROFILE" Style="{StaticResource FieldLabel}"/>
+                                            <ComboBox x:Name="ConsoleBox" Style="{StaticResource DarkComboBox}"
+                                                      ToolTip="Sets the console target and the preset's resolution, frame rate, upscaler, frame generation and the game's quality settings. Custom keeps what is set and only picks the console target. Auto picks the preset for this PC."
+                                                      SelectionChanged="ConsoleBox_SelectionChanged">
+                                                <ComboBoxItem Tag="low-end" Content="Low-End (6 GB)"/>
+                                                <ComboBoxItem Tag="series-s" Content="Series S (8–12 GB)"/>
+                                                <ComboBoxItem Tag="series-x" Content="Series X (12–16 GB)"/>
+                                                <ComboBoxItem Tag="ps5-pro" Content="PS5 Pro (Recommended)"/>
+                                                <ComboBoxItem Tag="cinematic" Content="Cinematic (4K)"/>
+                                                <ComboBoxItem Tag="custom-x" Content="Custom · Xbox Series X"/>
+                                                <ComboBoxItem Tag="custom-s" Content="Custom · Xbox Series S"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <!-- Row 4 -->
+                                        <StackPanel Grid.Row="4" Grid.Column="0" Margin="0,0,0,6">
+                                            <TextBlock Text="STREAMING WORKERS" Style="{StaticResource FieldLabel}"/>
+                                            <ComboBox x:Name="StreamingBox" Style="{StaticResource DarkComboBox}">
+                                                <ComboBoxItem Tag="auto" Content="Auto (CPU/4)"/>
+                                                <ComboBoxItem Tag="low" Content="Low (2 Workers)"/>
+                                                <ComboBoxItem Tag="high" Content="High (CPU/2)"/>
+                                                <ComboBoxItem Tag="max" Content="Max (All - 2)"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="3" Grid.Column="2" Margin="0,0,0,6"
+                                                    ToolTipService.InitialShowDelay="200"
+                                                    ToolTipService.ShowDuration="20000">
+                                            <StackPanel.ToolTip>
+                                                <ToolTip MaxWidth="340">
+                                                    <TextBlock TextWrapping="Wrap">
+                                                        <Run FontWeight="Bold" Text="Pipeline Compile Threads (LARP_PRELOAD_THREADS)"/><LineBreak/>
+                                                        Controls how many CPU threads compile shaders &amp; pipelines in the background during loading and gameplay.<LineBreak/><LineBreak/>
+                                                        • MAX BLAST (Default for 16 GB+ RAM): Uses all logical CPU threads (up to 32) for maximum shader/pipeline caching speed.<LineBreak/>
+                                                        • 2–16 Threads: Caps compile workers (auto-capped to 4–6 on &lt;16 GB RAM systems to keep peak memory low, or lower for less CPU heat).<LineBreak/>
+                                                        • Does not reset or rebuild your shader cache.
+                                                    </TextBlock>
+                                                </ToolTip>
+                                            </StackPanel.ToolTip>
+                                            <Grid Margin="0,0,0,3">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="PIPELINE THREADS ⓘ" Style="{StaticResource FieldLabel}" Margin="0"/>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <Canvas x:Name="PipelineFlameIcon" Width="13" Height="15" Margin="0,-1,3,0" Visibility="Collapsed">
+                                                        <Canvas.Effect>
+                                                            <DropShadowEffect Color="#FF4500" BlurRadius="7" ShadowDepth="0" Opacity="0.9"/>
+                                                        </Canvas.Effect>
+                                                        <Path Data="M 6.5,0.5 C 7.2,3.4 10.8,5.2 11.4,8.6 C 11.9,11.6 9.8,14.5 6.5,14.5 C 3.2,14.5 1.1,11.8 1.6,8.8 C 2.0,6.6 3.5,5.2 4.1,3.7 C 4.5,4.9 5.3,5.3 5.5,4.4 C 5.8,3.2 5.6,1.6 6.5,0.5 Z">
+                                                            <Path.Fill>
+                                                                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                                                    <GradientStop Color="#FF3B1F" Offset="0"/>
+                                                                    <GradientStop Color="#F97316" Offset="0.55"/>
+                                                                    <GradientStop Color="#FACC15" Offset="1"/>
+                                                                </LinearGradientBrush>
+                                                            </Path.Fill>
+                                                        </Path>
+                                                        <Path Data="M 6.5,6.2 C 7.6,7.9 8.9,9.2 8.7,11.1 C 8.5,12.7 7.6,13.8 6.5,13.8 C 5.3,13.8 4.4,12.7 4.3,11.1 C 4.2,9.5 5.4,8.1 6.5,6.2 Z"
+                                                              Fill="#FEF08A"/>
+                                                    </Canvas>
+                                                    <TextBlock x:Name="PipelineThreadsValueText"
+                                                               Text="MAX BLAST"
+                                                               FontSize="10.5"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="#FDE047"
+                                                               VerticalAlignment="Center"
+                                                               TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <Border x:Name="PipelineThreadsCard"
+                                                    Height="32"
+                                                    Background="{StaticResource BgControl}"
+                                                    BorderBrush="{StaticResource BorderSubtle}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="7"
+                                                    Padding="10,2,10,2">
+                                                <Slider x:Name="PipelineThreadsSlider"
+                                                        Style="{StaticResource DarkSlider}"
+                                                        Minimum="0"
+                                                        Maximum="7"
+                                                        TickFrequency="1"
+                                                        IsSnapToTickEnabled="True"
+                                                        IsMoveToPointEnabled="True"
+                                                        VerticalAlignment="Center"
+                                                        ValueChanged="PipelineThreadsSlider_ValueChanged"/>
+                                            </Border>
+                                        </StackPanel>
+
+                                        <!-- Row 5 -->
+                                        <StackPanel Grid.Row="5" Grid.Column="0" Margin="0,0,0,6"
+                                                    ToolTipService.InitialShowDelay="200"
+                                                    ToolTipService.ShowDuration="20000">
+                                            <StackPanel.ToolTip>
+                                                <ToolTip MaxWidth="360">
+                                                    <TextBlock TextWrapping="Wrap">
+                                                        <Run FontWeight="Bold" Text="Async Compute (On/Off), with CPU core placement (Disjoint Split — Adapts to Your CPU)"/><LineBreak/>
+                                                        Splits your CPU natively inside larp without hiding cores from DirectStorage streaming.<LineBreak/><LineBreak/>
+                                                        • Default = Off: async compute stays off and the game &amp; async threads sit on P-cores (or AMD X3D V-Cache CCD); Streaming Workers on all E-cores.<LineBreak/>
+                                                        • 25%–75% E-Cores (Hybrid CPUs): Lends that share of E-cores to game/async overflow while keeping the remaining E-cores exclusively for DirectStorage streaming (zero competition, full Auto worker count).<LineBreak/>
+                                                        • All Cores (Free): Unlocks LARP_CORES=free across every core.<LineBreak/><LineBreak/>
+                                                        • Async compute (LARP_ASYNC_COMPUTE): Off at Default. Any step above Default turns it On, experimentally, and places threads as described. Locked Off (status line grayed) on RX 5000/6000 and on CPUs under 8 fast cores with lesser cores, or 12 fast cores.
+                                                    </TextBlock>
+                                                </ToolTip>
+                                            </StackPanel.ToolTip>
+                                            <Grid Margin="0,0,0,3">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="ASYNC COMPUTE (ON/OFF) ⓘ" Style="{StaticResource FieldLabel}" Margin="0"/>
+                                                <TextBlock x:Name="CorePlacementValueText"
+                                                           Grid.Column="1"
+                                                           Text="Game Default"
+                                                           FontSize="10.5"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="#FDE047"
+                                                           HorizontalAlignment="Right"
+                                                           VerticalAlignment="Center"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </Grid>
+                                            <Border Height="32"
+                                                    Background="{StaticResource BgControl}"
+                                                    BorderBrush="{StaticResource BorderSubtle}"
+                                                    BorderThickness="1"
+                                                    CornerRadius="7"
+                                                    Padding="10,2,10,2">
+                                                <Slider x:Name="CorePlacementSlider"
+                                                        Style="{StaticResource DarkSlider}"
+                                                        Minimum="0"
+                                                        Maximum="4"
+                                                        TickFrequency="1"
+                                                        IsSnapToTickEnabled="True"
+                                                        IsMoveToPointEnabled="True"
+                                                        VerticalAlignment="Center"
+                                                        ValueChanged="CorePlacementSlider_ValueChanged"/>
+                                            </Border>
+                                            <TextBlock x:Name="AsyncComputeStatusText"
+                                                       Margin="2,1,0,0"
+                                                       FontSize="10.5"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{StaticResource TextMuted}"/>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="5" Grid.Column="2" Margin="0,0,0,6">
+                                            <TextBlock Text="RAY TRACING LEVEL" Style="{StaticResource FieldLabel}"/>
+                                            <ComboBox x:Name="RtLevelBox" Style="{StaticResource DarkComboBox}"
+                                                      ToolTip="Sets the game's twelve ray-tracing rows (RT shadows, global illumination, reflections, mirrors, BVH quality) to one level. A lower level costs less VRAM and GPU time; the effect is not measured yet. Default keeps what the profile sets. The rows stay greyed in F10 while Unlock untested settings is off."
+                                                      SelectionChanged="RtLevelBox_SelectionChanged">
+                                                <ComboBoxItem Tag="default" Content="Default (profile)"/>
+                                                <ComboBoxItem Tag="low" Content="Low"/>
+                                                <ComboBoxItem Tag="medium" Content="Medium"/>
+                                                <ComboBoxItem Tag="high" Content="High"/>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Row="4" Grid.Column="2" Margin="0,0,0,6">
+                                            <TextBlock Text="AMD ANTI-LAG 2" Style="{StaticResource FieldLabel}"/>
+                                            <ComboBox x:Name="AntiLagBox" Style="{StaticResource DarkComboBox}">
+                                                <ComboBoxItem Tag="0" Content="Off (Default)"/>
+                                                <ComboBoxItem Tag="1" Content="On (Low Latency)"/>
+                                            </ComboBox>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <Border Height="1" Background="#1F2A3E" Margin="0,0,0,5"/>
+
+                                    <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,0">
+                                        <CheckBox x:Name="SkipIntroCheck" Content="Skip 4K intro" Style="{StaticResource DarkCheckBox}" FontSize="12" Margin="0,0,10,2" VerticalAlignment="Center"/>
+                                        <CheckBox x:Name="HdrCheck" Content="HDR10" Style="{StaticResource DarkCheckBox}" FontSize="12" Margin="0,0,0,2" VerticalAlignment="Center"
+                                                  ToolTip="HDR10 output (LARP_HDR=1). Requires Windows HDR enabled on your display."/>
+                                    </WrapPanel>
+
+                                    <!-- Custom Saves Folder bar (shown when a custom LARP_SAVES_DIR is set) -->
+                                    <StackPanel x:Name="SavesBar"
+                                                Orientation="Horizontal"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Margin="0,2,0,0"
+                                                Visibility="Collapsed">
+                                        <TextBlock x:Name="SavesPathText"
+                                                   Text="Saves: Default"
+                                                   FontSize="10.5"
+                                                   Foreground="#38BDF8"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   MaxWidth="360"
+                                                   VerticalAlignment="Center"
+                                                   Margin="0,0,8,0"/>
+                                        <Button Content="Reset"
+                                                Padding="7,2"
+                                                FontSize="10.5"
+                                                Style="{StaticResource SecondaryButton}"
+                                                ToolTip="Reset saves back to this install's default data\7952987A\saves folder"
+                                                Click="SavesResetButton_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- Status line -->
+                                <TextBlock x:Name="StatusText"
+                                           Grid.Row="2"
+                                           Text="Ready — press F10 in-game (Up once) for Restart &amp; Quit."
+                                           FontSize="11"
+                                           Foreground="{StaticResource TextMuted}"
+                                           TextTrimming="CharacterEllipsis"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,4,0,8"/>
+
+                                <!-- AMD FSR files missing: shown in place of the status line (FsrLibraries) -->
+                                <StackPanel x:Name="FsrNotice"
+                                            Grid.Row="2"
+                                            Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Margin="0,0,0,4"
+                                            Visibility="Collapsed">
+                                    <TextBlock x:Name="FsrNoticeText"
+                                               Text="⚠ AMD FSR isn't installed — the game will use its own upscaler."
+                                               FontSize="11"
+                                               Foreground="#FDE047"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,10,0"/>
+                                    <Button x:Name="FsrDownloadButton"
+                                            Content="⬇ Get AMD FSR"
+                                            Padding="10,3"
+                                            FontSize="11"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Click="FsrDownloadButton_Click"/>
+                                </StackPanel>
+
+                                <!-- Action Buttons -->
+                                <Grid Grid.Row="3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Button x:Name="PlayButton"
+                                            Grid.Column="0"
+                                            Content="▶   Play GTA VI"
+                                            MinWidth="156"
+                                            Padding="15,9"
+                                            Style="{StaticResource PrimaryButton}"
+                                            Click="PlayButton_Click"/>
+
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <!-- Compact icon buttons (Windows' own icon font); each says what it does on hover. -->
+                                        <Button x:Name="UpdateButton"
+                                                Content="↻"
+                                                Style="{StaticResource SecondaryButton}"
+                                                MinWidth="36"
+                                                Padding="8,9"
+                                                Margin="0,0,4,0"
+                                                ToolTip="Check GitHub for KittyGasm-More Orgasmic updates (right-click to switch or revert version)"
+                                                Click="UpdateButton_Click"
+                                                MouseRightButtonUp="UpdateButton_RightClick"/>
+                                        <Button x:Name="VersionsButton"
+                                                Content="&#xE81C;"
+                                                FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Width="36"
+                                                Padding="0,9"
+                                                Margin="0,0,4,0"
+                                                ToolTip="Switch or revert to a previous GitHub version (rollback if this build doesn't work for you)"
+                                                Click="VersionsButton_Click"/>
+                                        <Button x:Name="BugButton"
+                                                Content="&#xEBE8;"
+                                                FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Width="36"
+                                                Padding="0,9"
+                                                Margin="0,0,4,0"
+                                                ToolTip="Report a bug: packages redacted logs (larp zip-logs) and opens a pre-filled GitHub bug report"
+                                                Click="BugButton_Click"/>
+                                        <Button x:Name="ClearCacheButton"
+                                                Content="&#xE74D;"
+                                                FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                Style="{StaticResource SecondaryButton}"
+                                                Width="36"
+                                                Padding="0,9"
+                                                Margin="0,0,4,0"
+                                                ToolTip="Clear the shader cache (troubleshooting only: the next start translates every shader again, about 8 minutes). Old translations are already removed automatically."
+                                                Click="ClearCacheButton_Click"/>
+                                        <Button x:Name="SavesFolderButton" Content="&#xE8B7;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Style="{StaticResource SecondaryButton}" Width="36" Padding="0,9" Margin="0,0,4,0" ToolTip="Change Saves Folder (LARP_SAVES_DIR) — share saves across multiple recompilations. Click to browse; right-click to reset to default." Click="SavesFolderButton_Click" MouseRightButtonUp="SavesFolderButton_RightClick"/>
+                                        <Button x:Name="OpenSettingsButton" Content="&#xE713;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Style="{StaticResource SecondaryButton}" Width="36" Padding="0,9" Margin="0,0,4,0" ToolTip="Open settings.ini" Click="OpenSettings_Click"/>
+                                        <Button x:Name="QuitButton" Content="&#xE8BB;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Style="{StaticResource SecondaryButton}" Width="36" Padding="0,9" ToolTip="Close the game" Click="QuitButton_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Cute Black Cat Paws gripping the left & right edges of the clock belly -->
+        <Grid Canvas.Left="10" Canvas.Top="285" Width="56" Height="46" Panel.ZIndex="6" MouseLeftButtonDown="DragZone_MouseLeftButtonDown">
+            <Border Background="{StaticResource CatBlack}" BorderBrush="#040508" BorderThickness="4.5" CornerRadius="23"/>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,8,0">
+                <Border Width="14" Height="3" Background="#475569" CornerRadius="2" Margin="0,2"/>
+                <Border Width="16" Height="3" Background="#475569" CornerRadius="2" Margin="0,2"/>
+                <Border Width="14" Height="3" Background="#475569" CornerRadius="2" Margin="0,2"/>
+            </StackPanel>
+        </Grid>
+        <Grid Canvas.Left="594" Canvas.Top="285" Width="56" Height="46" Panel.ZIndex="6" MouseLeftButtonDown="DragZone_MouseLeftButtonDown">
+            <Border Background="{StaticResource CatBlack}" BorderBrush="#040508" BorderThickness="4.5" CornerRadius="23"/>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="8,0,0,0">
+                <Border Width="14" Height="3" Background="#475569" CornerRadius="2" Margin="0,2"/>
+                <Border Width="16" Height="3" Background="#475569" CornerRadius="2" Margin="0,2"/>
+                <Border Width="14" Height="3" Background="#475569" CornerRadius="2" Margin="0,2"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!--  SIMPSONS-STYLE KIT-CAT HEAD, EARS, TICKING EYES & BOW TIE     -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- Background={x:Null} so clicks outside the cat head pass cleanly through -->
+        <Canvas Width="660" Height="230" Panel.ZIndex="8" MouseLeftButtonDown="DragZone_MouseLeftButtonDown" Background="{x:Null}">
+            <!-- Pointy Left Ear -->
+            <Path Data="M 228,104 L 204,14 Q 208,6 220,11 L 296,54 Z"
+                  Fill="{StaticResource CatBlack}" Stroke="#040508" StrokeThickness="5" StrokeLineJoin="Round"/>
+            <Path Data="M 232,88 L 219,28 L 274,58 Z" Fill="#F472B6" Opacity="0.92"/>
+
+            <!-- Pointy Right Ear -->
+            <Path Data="M 432,104 L 456,14 Q 452,6 440,11 L 364,54 Z"
+                  Fill="{StaticResource CatBlack}" Stroke="#040508" StrokeThickness="5" StrokeLineJoin="Round"/>
+            <Path Data="M 428,88 L 441,28 L 386,58 Z" Fill="#F472B6" Opacity="0.92"/>
+
+            <!-- Whiskers (behind head outline edges) -->
+            <Line X1="168" Y1="126" X2="226" Y2="132" Stroke="#94A3B8" StrokeThickness="3" StrokeStartLineCap="Round"/>
+            <Line X1="162" Y1="144" X2="224" Y2="144" Stroke="#94A3B8" StrokeThickness="3" StrokeStartLineCap="Round"/>
+            <Line X1="170" Y1="162" X2="228" Y2="155" Stroke="#94A3B8" StrokeThickness="3" StrokeStartLineCap="Round"/>
+
+            <Line X1="492" Y1="126" X2="434" Y2="132" Stroke="#94A3B8" StrokeThickness="3" StrokeStartLineCap="Round"/>
+            <Line X1="498" Y1="144" X2="436" Y2="144" Stroke="#94A3B8" StrokeThickness="3" StrokeStartLineCap="Round"/>
+            <Line X1="490" Y1="162" X2="432" Y2="155" Stroke="#94A3B8" StrokeThickness="3" StrokeStartLineCap="Round"/>
+
+            <!-- Round Cartoon Cat Head -->
+            <Ellipse Canvas.Left="206" Canvas.Top="42" Width="248" Height="158"
+                     Fill="{StaticResource CatBlack}" Stroke="#040508" StrokeThickness="5">
+                <Ellipse.Effect>
+                    <DropShadowEffect Color="#000000" BlurRadius="14" ShadowDepth="4" Opacity="0.5"/>
+                </Ellipse.Effect>
+            </Ellipse>
+
+            <!-- Subtle forehead cartoon gloss -->
+            <Path Data="M 288,58 Q 330,49 372,58" Stroke="#383F59" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0.7"/>
+
+            <!-- Left Huge Cartoon Eye -->
+            <Grid Canvas.Left="248" Canvas.Top="72" Width="68" Height="64">
+                <Ellipse Fill="#FFFFFF" Stroke="#040508" StrokeThickness="4"/>
+                <Canvas ClipToBounds="True">
+                    <Grid Canvas.Left="22" Canvas.Top="18" Width="24" Height="28">
+                        <Grid.RenderTransform>
+                            <TranslateTransform x:Name="LeftPupilShift" X="-10" Y="0"/>
+                        </Grid.RenderTransform>
+                        <Ellipse Fill="#050609"/>
+                        <Ellipse Width="7" Height="7" Fill="#FFFFFF" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="4,4,0,0"/>
+                    </Grid>
+                </Canvas>
+            </Grid>
+
+            <!-- Right Huge Cartoon Eye -->
+            <Grid Canvas.Left="344" Canvas.Top="72" Width="68" Height="64">
+                <Ellipse Fill="#FFFFFF" Stroke="#040508" StrokeThickness="4"/>
+                <Canvas ClipToBounds="True">
+                    <Grid Canvas.Left="22" Canvas.Top="18" Width="24" Height="28">
+                        <Grid.RenderTransform>
+                            <TranslateTransform x:Name="RightPupilShift" X="-10" Y="0"/>
+                        </Grid.RenderTransform>
+                        <Ellipse Fill="#050609"/>
+                        <Ellipse Width="7" Height="7" Fill="#FFFFFF" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="4,4,0,0"/>
+                    </Grid>
+                </Canvas>
+            </Grid>
+
+            <!-- Cheeky White Simpsons/Kit-Cat Grin -->
+            <Path Data="M 262,148 Q 330,192 398,148 Q 330,164 262,148 Z"
+                  Fill="#FFFFFF" Stroke="#040508" StrokeThickness="3.5" StrokeLineJoin="Round"/>
+            <!-- Tooth divider lines -->
+            <Line X1="294" Y1="154" X2="292" Y2="167" Stroke="#040508" StrokeThickness="2.5"/>
+            <Line X1="318" Y1="158" X2="318" Y2="172" Stroke="#040508" StrokeThickness="2.5"/>
+            <Line X1="342" Y1="158" X2="342" Y2="172" Stroke="#040508" StrokeThickness="2.5"/>
+            <Line X1="366" Y1="154" X2="368" Y2="167" Stroke="#040508" StrokeThickness="2.5"/>
+
+            <!-- Cute Cat Nose -->
+            <Ellipse Canvas.Left="317" Canvas.Top="133" Width="26" Height="16"
+                     Fill="#11131D" Stroke="#040508" StrokeThickness="2.5"/>
+            <Ellipse Canvas.Left="323" Canvas.Top="136" Width="8" Height="4" Fill="#64748B" Opacity="0.7"/>
+
+            <!-- Iconic Red Kit-Cat Bow Tie -->
+            <Path Data="M 330,194 L 274,174 Q 266,194 274,214 L 330,198 Z"
+                  Fill="{StaticResource BowRed}" Stroke="#040508" StrokeThickness="4" StrokeLineJoin="Round"/>
+            <Path Data="M 330,194 L 386,174 Q 394,194 386,214 L 330,198 Z"
+                  Fill="{StaticResource BowRed}" Stroke="#040508" StrokeThickness="4" StrokeLineJoin="Round"/>
+            <Border Canvas.Left="317" Canvas.Top="182" Width="26" Height="26"
+                    Background="{StaticResource BowRed}" BorderBrush="#040508" BorderThickness="4" CornerRadius="10"/>
+        </Canvas>
+
+        <!-- Window Controls ALWAYS on top (ZIndex 30) so nothing can ever block clicks -->
+        <StackPanel Canvas.Left="536" Canvas.Top="198" Orientation="Horizontal" Panel.ZIndex="30">
+            <Button x:Name="MinimizeButton" Content="—" Style="{StaticResource WindowDotButton}" ToolTip="Minimize" Margin="0,0,7,0" Click="Minimize_Click"/>
+            <Button x:Name="CloseButton" Content="✕" Style="{StaticResource WindowCloseDotButton}" ToolTip="Close" Click="Close_Click"/>
+        </StackPanel>
+    </Canvas>
+</Window>

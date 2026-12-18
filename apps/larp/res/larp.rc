@@ -1,0 +1,2 @@
+// The program icon, ID 1: the game window and taskbar use it (larp-gpu host.rs make_window).
+1 ICON "larp.ico"

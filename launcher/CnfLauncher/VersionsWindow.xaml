@@ -1,0 +1,155 @@
+<Window x:Class="CnfLauncher.VersionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KittyGasm-More Orgasmic — Switch or Revert Version"
+        Width="580"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <LinearGradientBrush x:Key="PillBlack" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#202331" Offset="0"/>
+            <GradientStop Color="#12141E" Offset="0.45"/>
+            <GradientStop Color="#0A0B11" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="PillGold" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FDE047" Offset="0"/>
+            <GradientStop Color="#F59E0B" Offset="0.48"/>
+            <GradientStop Color="#D97706" Offset="0.8"/>
+            <GradientStop Color="#FEF08A" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Resources>
+
+    <Border x:Name="Card"
+            Margin="18"
+            Background="{StaticResource PillGold}"
+            BorderBrush="#040508"
+            BorderThickness="4"
+            CornerRadius="34"
+            Padding="6"
+            MouseLeftButtonDown="Card_MouseLeftButtonDown">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="24" ShadowDepth="5" Opacity="0.72"/>
+        </Border.Effect>
+
+        <Border Background="{StaticResource PillBlack}"
+                BorderBrush="#040508"
+                BorderThickness="3"
+                CornerRadius="28"
+                Padding="22,16,22,18">
+            <StackPanel>
+                <!-- Header -->
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="↺  Switch / Revert GitHub Version"
+                                   FontSize="18" FontWeight="ExtraBold"
+                                   Foreground="#FDE047"/>
+                        <TextBlock x:Name="CurrentVersionText"
+                                   Text="Currently installed: checking…"
+                                   FontSize="11.5"
+                                   Foreground="{StaticResource TextMuted}"
+                                   Margin="0,3,12,0"/>
+                    </StackPanel>
+                    <Button x:Name="CloseDot"
+                            Grid.Column="1"
+                            Content="✕"
+                            VerticalAlignment="Top"
+                            Style="{StaticResource WindowCloseDotButton}"
+                            ToolTip="Close"
+                            Click="CloseButton_Click"/>
+                </Grid>
+
+                <!-- Filter + actions bar -->
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <CheckBox x:Name="ShowPrereleasesCheck"
+                              Grid.Column="0"
+                              Content="Show pre-releases (alpha / beta)"
+                              IsChecked="True"
+                              Style="{StaticResource DarkCheckBox}"
+                              FontSize="12"
+                              VerticalAlignment="Center"
+                              Checked="FilterChanged"
+                              Unchecked="FilterChanged"/>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button x:Name="RefreshButton"
+                                Content="↻ Refresh"
+                                Padding="10,4"
+                                FontSize="11.5"
+                                Margin="0,0,6,0"
+                                Style="{StaticResource SecondaryButton}"
+                                Click="RefreshButton_Click"/>
+                        <Button Content="GitHub ↗"
+                                Padding="10,4"
+                                FontSize="11.5"
+                                Style="{StaticResource SecondaryButton}"
+                                ToolTip="Open all KittyGasm-More Orgasmic releases in your browser"
+                                Click="OpenGitHub_Click"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Releases list -->
+                <Border Background="#0E131F"
+                        BorderBrush="#252D42"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="8"
+                        Margin="0,0,0,10">
+                    <ScrollViewer Height="320"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="ReleasesPanel"/>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- Keep-launcher safety option -->
+                <CheckBox x:Name="KeepLauncherCheck"
+                          Content="Keep this launcher (recommended — lets you switch versions again anytime)"
+                          IsChecked="True"
+                          Style="{StaticResource DarkCheckBox}"
+                          FontSize="11.5"
+                          Margin="2,0,0,6"
+                          ToolTip="Checked: reverts bin\larp.exe and bin\shader-replace while keeping this launcher's version switcher and CPU controls. Unchecked: performs a full rollback including that release's CnfLauncher.exe."/>
+
+                <TextBlock Text="Your game files, saves, settings, and shader cache will not be modified."
+                           FontSize="11"
+                           Foreground="{StaticResource TextMuted}"
+                           Margin="2,0,0,10"/>
+
+                <!-- Footer: live status + Close -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="StatusText"
+                               Grid.Column="0"
+                               Text="Fetching published GitHub releases…"
+                               FontSize="11.5"
+                               Foreground="{StaticResource TextMuted}"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis"
+                               Margin="0,0,12,0"/>
+                    <Button x:Name="CloseButton"
+                            Grid.Column="1"
+                            Content="Close"
+                            Padding="16,7"
+                            Style="{StaticResource SecondaryButton}"
+                            Click="CloseButton_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Border>
+</Window>

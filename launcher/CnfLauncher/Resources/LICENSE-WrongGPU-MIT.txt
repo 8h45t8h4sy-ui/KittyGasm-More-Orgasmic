@@ -1,0 +1,2 @@
+WrongGPU converter and map schema (MIT License): https://github.com/phantoslayer21/wronggpu
+Extended preset-F.v1.map.json IMG-RSb variant 1 for NVIDIA DLSS-RR v310.9.16.

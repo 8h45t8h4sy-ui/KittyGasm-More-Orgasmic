@@ -1,0 +1,7 @@
+# The translated shader cache hashes these sources verbatim.
+# Keep cache keys stable across Git checkout settings.
+crates/larp-shader/src/**/*.rs text eol=lf
+crates/larp-gpu/src/shader_cache.rs text eol=lf
+# The decoded-texture store (DirectStorage) keys on bcpack.rs byte for byte (larp_formats::bcpack::IDENTITY).
+# v1.0.9 was built from a CRLF checkout: pinned CRLF, an update keeps players' stores (merge audit phase 5).
+crates/larp-formats/src/bcpack.rs text eol=crlf
