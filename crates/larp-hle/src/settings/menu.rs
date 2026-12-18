@@ -1157,6 +1157,14 @@ pub(super) fn defer_until_close(def: &larp_game::settings::Setting) -> bool {
     }
     match def.target {
         Target::Exposure
+        | Target::HdrFix
+        | Target::HdrPeakNits
+        | Target::HdrPaperWhite
+        | Target::HdrUiWhite
+        | Target::HdrTonemap
+        | Target::HdrBlackFloor
+        | Target::HdrContrast
+        | Target::HdrSaturation
         | Target::Sharpening
         | Target::HudPlacement
         | Target::HudScale

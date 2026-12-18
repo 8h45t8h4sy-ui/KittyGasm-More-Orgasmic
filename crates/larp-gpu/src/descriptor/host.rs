@@ -544,15 +544,10 @@ impl HostHeap {
         };
         #[cfg(feature = "diagnostics")]
         let slots_end = if sampler { count } else { dynamic_base + SINGLES + STAGED };
-        // The dynamic slots that are never handed out.
+        // The dynamic slots that are never handed out:
+        // +0 heap view, +1 loop report, +2 mesh counters, +3 live HDR params.
         let mesh_counts = !sampler && larp_shader::emit::mesh_exact().counts();
-        let fixed = if mesh_counts {
-            3 // heap view, loop report (possibly idle), mesh counters
-        } else if cfg!(feature = "diagnostics") && larp_shader::emit::loop_report() {
-            2
-        } else {
-            1
-        };
+        let fixed = if sampler { 0 } else { 4 };
         let mode = std::env::var("LARP_DESCRIPTOR_STRIPES")
             .ok()
             .and_then(|v| v.parse().ok())
@@ -633,6 +628,7 @@ impl HostHeap {
             if mesh_counts {
                 crate::meshreport::show(&h, dynamic_base)?;
             }
+            crate::hdr::show(&h, dynamic_base);
         }
         Some(h)
     }

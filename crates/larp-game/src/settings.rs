@@ -72,6 +72,22 @@ pub enum Target {
     WrongGpuSr,
     /// HDR10 presentation (`larp_gpu::hdr`, `LARP_HDR`): 0 off (SDR), 1 on (HDR10).
     Hdr,
+    /// Native HDR shader calibration fix (`larp_gpu::hdr`, `LARP_HDR_FIX`): 0 off, 1 on.
+    HdrFix,
+    /// Native HDR peak brightness target in nits (`LARP_HDR_PEAK_NITS`, `None` = auto DXGI).
+    HdrPeakNits,
+    /// Native HDR scene diffuse paper white in nits (`LARP_HDR_SCENE_WHITE`, default 203).
+    HdrPaperWhite,
+    /// Native HDR HUD/UI paper white in nits (`LARP_HDR_UI_WHITE`, default 203).
+    HdrUiWhite,
+    /// Native HDR highlight roll-off curve (`LARP_HDR_TONEMAP`, 0..=3).
+    HdrTonemap,
+    /// Native HDR residual black-floor trim in nits (`LARP_HDR_BLACK_FLOOR`, default 0.000).
+    HdrBlackFloor,
+    /// Native HDR midtone contrast (`LARP_HDR_CONTRAST`, default 1.00).
+    HdrContrast,
+    /// Native HDR AP1 saturation (`LARP_HDR_SATURATION`, default 1.00).
+    HdrSaturation,
     /// Story-driven season cycle and stale weather lock fix
     /// (`larp_hle::weatherfix`): 0 off, 1 on (default on).
     WeatherFix,
@@ -113,6 +129,14 @@ impl Target {
             Target::RayReconstruction => Some("off"),
             Target::WrongGpuSr => Some("off"),
             Target::Hdr => Some("off"),
+            Target::HdrFix => Some("on"),
+            Target::HdrPeakNits => Some("auto (Windows HDR)"),
+            Target::HdrPaperWhite => Some("203 nits"),
+            Target::HdrUiWhite => Some("203 nits"),
+            Target::HdrTonemap => Some("neutwo"),
+            Target::HdrBlackFloor => Some("0.000"),
+            Target::HdrContrast => Some("1.00"),
+            Target::HdrSaturation => Some("1.00"),
             Target::WeatherFix => Some("on"),
             Target::ScreenEffect(_) => Some("on"),
         }
@@ -141,6 +165,14 @@ impl Target {
             | Target::RayReconstruction
             | Target::WrongGpuSr
             | Target::Hdr
+            | Target::HdrFix
+            | Target::HdrPeakNits
+            | Target::HdrPaperWhite
+            | Target::HdrUiWhite
+            | Target::HdrTonemap
+            | Target::HdrBlackFloor
+            | Target::HdrContrast
+            | Target::HdrSaturation
             | Target::WeatherFix
             | Target::ScreenEffect(_)
             | Target::Language => false,
@@ -637,6 +669,167 @@ pub const SETTINGS: &[Setting] = &[
         choices: SWITCH,
         when: When::Start("HDR10 swap chain is configured once at startup"),
         env: Some("LARP_HDR"),
+    },
+    Setting {
+        key: "hdr_fix",
+        page: Page::Picture,
+        label: "HDR Fix (Native)",
+        about: "Bypasses the title's black-floor lift and coupled gain/contrast in PS_BlitHDRACES for clean blacks and full peak highlights. Live toggle.",
+        target: Target::HdrFix,
+        choices: SWITCH,
+        when: When::Now,
+        env: Some("LARP_HDR_FIX"),
+    },
+    Setting {
+        key: "hdr_peak_nits",
+        page: Page::Picture,
+        label: "HDR Peak (nits)",
+        about: "Peak highlight ceiling for the native HDR fix. Default reads your display's peak luminance from Windows HDR (DXGI).",
+        target: Target::HdrPeakNits,
+        choices: &[
+            c("400", 400.0),
+            c("450", 450.0),
+            c("500", 500.0),
+            c("600", 600.0),
+            c("800", 800.0),
+            c("1000", 1000.0),
+            c("1200", 1200.0),
+            c("1400", 1400.0),
+            c("1600", 1600.0),
+            c("2000", 2000.0),
+            c("3000", 3000.0),
+            c("4000", 4000.0),
+        ],
+        when: When::Now,
+        env: Some("LARP_HDR_PEAK_NITS"),
+    },
+    Setting {
+        key: "hdr_paper_white",
+        page: Page::Picture,
+        label: "HDR Paper White",
+        about: "Scene diffuse white brightness in nits (ITU-R BT.2408 default: 203) without choking peak specular highlights.",
+        target: Target::HdrPaperWhite,
+        choices: &[
+            c("80", 80.0),
+            c("100", 100.0),
+            c("120", 120.0),
+            c("150", 150.0),
+            c("180", 180.0),
+            c("203", 203.0),
+            c("220", 220.0),
+            c("250", 250.0),
+            c("280", 280.0),
+            c("300", 300.0),
+            c("350", 350.0),
+            c("400", 400.0),
+            c("450", 450.0),
+            c("500", 500.0),
+        ],
+        when: When::Now,
+        env: Some("LARP_HDR_SCENE_WHITE"),
+    },
+    Setting {
+        key: "hdr_ui_white",
+        page: Page::Picture,
+        label: "HDR UI White",
+        about: "HUD and menu white level in nits (default: 203) when the native HDR fix is active.",
+        target: Target::HdrUiWhite,
+        choices: &[
+            c("80", 80.0),
+            c("100", 100.0),
+            c("120", 120.0),
+            c("150", 150.0),
+            c("180", 180.0),
+            c("203", 203.0),
+            c("220", 220.0),
+            c("250", 250.0),
+            c("280", 280.0),
+            c("300", 300.0),
+            c("350", 350.0),
+            c("400", 400.0),
+            c("450", 450.0),
+            c("500", 500.0),
+        ],
+        when: When::Now,
+        env: Some("LARP_HDR_UI_WHITE"),
+    },
+    Setting {
+        key: "hdr_tonemap",
+        page: Page::Picture,
+        label: "HDR Highlight Roll-Off",
+        about: "Hue-preserving highlight roll-off curve to display peak: Neutwo (punchy default), Soft Knee, DICE, or Passthrough.",
+        target: Target::HdrTonemap,
+        choices: &[
+            c("neutwo", 0.0),
+            c("soft_knee", 1.0),
+            c("dice", 2.0),
+            c("passthrough", 3.0),
+        ],
+        when: When::Now,
+        env: Some("LARP_HDR_TONEMAP"),
+    },
+    Setting {
+        key: "hdr_black_floor",
+        page: Page::Picture,
+        label: "HDR Black Floor Trim",
+        about: "Optional residual black-floor trim in nits (default 0.000; try 0.005 on OLED in a dark room).",
+        target: Target::HdrBlackFloor,
+        choices: &[
+            c("0.000", 0.0),
+            c("0.002", 0.002),
+            c("0.005", 0.005),
+            c("0.010", 0.010),
+            c("0.015", 0.015),
+            c("0.020", 0.020),
+            c("0.030", 0.030),
+            c("0.050", 0.050),
+        ],
+        when: When::Now,
+        env: Some("LARP_HDR_BLACK_FLOOR"),
+    },
+    Setting {
+        key: "hdr_contrast",
+        page: Page::Picture,
+        label: "HDR Contrast",
+        about: "Midtone contrast multiplier pivoted at 18% of Paper White (default: 1.00).",
+        target: Target::HdrContrast,
+        choices: &[
+            c("0.80", 0.80),
+            c("0.85", 0.85),
+            c("0.90", 0.90),
+            c("0.95", 0.95),
+            c("1.00", 1.00),
+            c("1.05", 1.05),
+            c("1.10", 1.10),
+            c("1.15", 1.15),
+            c("1.20", 1.20),
+            c("1.25", 1.25),
+        ],
+        when: When::Now,
+        env: Some("LARP_HDR_CONTRAST"),
+    },
+    Setting {
+        key: "hdr_saturation",
+        page: Page::Picture,
+        label: "HDR Saturation",
+        about: "Linear AP1 color saturation multiplier (default: 1.00).",
+        target: Target::HdrSaturation,
+        choices: &[
+            c("0.75", 0.75),
+            c("0.80", 0.80),
+            c("0.85", 0.85),
+            c("0.90", 0.90),
+            c("0.95", 0.95),
+            c("1.00", 1.00),
+            c("1.05", 1.05),
+            c("1.10", 1.10),
+            c("1.15", 1.15),
+            c("1.20", 1.20),
+            c("1.25", 1.25),
+            c("1.30", 1.30),
+        ],
+        when: When::Now,
+        env: Some("LARP_HDR_SATURATION"),
     },
     Setting {
         key: "scaling_mode",
