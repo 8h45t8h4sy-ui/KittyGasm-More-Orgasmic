@@ -1,4 +1,4 @@
-# KittyGasm-More Orgasmic (`v0.0.1`)
+# KittyGasm-More Orgasmic (`v0.0.1`) (Radeon-AMD) Nvidia GPU should use Larp More Better
 
 An AMD-friendly compatibility layer that runs an Xbox Series GDK title on Windows, with a desktop launcher.
 Built on the `v2.0.3` base of [larp](https://github.com/gamingwithhomie/larp) and its GPL-3.0-or-later forks.
