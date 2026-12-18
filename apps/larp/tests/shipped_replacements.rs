@@ -16,13 +16,18 @@ fn listed() -> Vec<String> {
 }
 
 #[test]
-fn every_shipped_replacement_has_its_source_and_interface() {
+fn every_shipped_replacement_has_its_source_and_wide_heap_layout() {
     let names = listed();
     assert!(!names.is_empty(), "no replacement is listed");
     let replace = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shaders/replace");
     for name in &names {
-        assert!(replace.join(format!("{name}.hlsl")).is_file(), "no source for {name}");
-        assert!(replace.join(format!("{name}.interface")).is_file(), "no interface for {name}");
+        let source_path = replace.join(format!("{name}.hlsl"));
+        assert!(source_path.is_file(), "no source for {name}");
+        let source = std::fs::read_to_string(&source_path).expect("read replacement source");
+        assert!(
+            source.lines().any(|l| l.trim_start().starts_with("#include") && l.contains("view_heap_layout.hlsli")),
+            "{name} must include view_heap_layout.hlsli so build.rs emits its heap-2097152 twin"
+        );
     }
     let mut sorted = names.clone();
     sorted.sort();
@@ -33,4 +38,6 @@ fn every_shipped_replacement_has_its_source_and_interface() {
 #[test]
 fn the_one_kept_replacement_is_listed() {
     assert!(listed().iter().any(|n| n == "926c46bab3b86bd6.compute"));
+    let replace = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../shaders/replace");
+    assert!(replace.join("926c46bab3b86bd6.compute.interface").is_file());
 }

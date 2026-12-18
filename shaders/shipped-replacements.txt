@@ -3,3 +3,5 @@
 # ships exactly these (each with its heap-2097152 twin), whatever the previous release held.
 # A program added here needs its source and interface in shaders/replace.
 926c46bab3b86bd6.compute
+76cf21306691cd0c.pixel
+6cf64d35bc433830.pixel

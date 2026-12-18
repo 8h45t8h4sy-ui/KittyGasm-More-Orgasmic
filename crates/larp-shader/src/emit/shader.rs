@@ -191,6 +191,13 @@ pub fn mesh_report_slot() -> u32 {
     heap_view_slot() + 2
 }
 
+/// The view-heap slot of the live HDR calibration parameter buffer read by the
+/// native `PS_BlitHDRACES` and `PS_BlitUISDRToBackbuffer` replacements: three
+/// past [`heap_view_slot`].
+pub fn hdr_params_slot() -> u32 {
+    heap_view_slot() + 3
+}
+
 /// Title memory by address (`resource::MEMORY`): console code reads and
 /// writes through raw 40-bit addresses it takes from root constants,
 /// descriptors and other memory (the ray-tracing structure builder and the

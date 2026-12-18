@@ -387,11 +387,32 @@ fn env(s: &Setting) -> Option<(String, f64)> {
         Target::RayReconstruction => {
             larp_gpu::rr::Backend::parse(&text).map(|b| f64::from(b as u8))
         }
-        Target::NvapiCvv | Target::UnlockUntested | Target::WrongGpuSr | Target::Hdr | Target::ScreenEffect(_) => match text.trim().to_ascii_lowercase().as_str() {
+        Target::NvapiCvv | Target::UnlockUntested | Target::WrongGpuSr | Target::Hdr | Target::HdrFix | Target::ScreenEffect(_) => match text.trim().to_ascii_lowercase().as_str() {
             "0" | "off" | "false" | "no" => Some(0.0),
             "1" | "on" | "true" | "yes" => Some(1.0),
             _ => None,
         },
+        Target::HdrPeakNits => text
+            .trim()
+            .trim_end_matches(|c: char| !c.is_ascii_digit() && c != '.')
+            .parse::<f64>()
+            .ok()
+            .filter(|v| (400.0..=4000.0).contains(v)),
+        Target::HdrPaperWhite | Target::HdrUiWhite => text
+            .trim()
+            .trim_end_matches(|c: char| !c.is_ascii_digit() && c != '.')
+            .parse::<f64>()
+            .ok()
+            .filter(|v| (80.0..=500.0).contains(v)),
+        Target::HdrTonemap => larp_gpu::hdr::parse_tonemap_mode(&text).map(f64::from),
+        Target::HdrBlackFloor => text
+            .trim()
+            .trim_end_matches(|c: char| !c.is_ascii_digit() && c != '.')
+            .parse::<f64>()
+            .ok()
+            .filter(|v| (0.0..=0.05).contains(v)),
+        Target::HdrContrast => text.trim().parse::<f64>().ok().filter(|v| (0.80..=1.25).contains(v)),
+        Target::HdrSaturation => text.trim().parse::<f64>().ok().filter(|v| (0.75..=1.30).contains(v)),
         Target::Language => {
             let trimmed = text.trim();
             if trimmed.eq_ignore_ascii_case("auto") || trimmed.eq_ignore_ascii_case("system") {
@@ -450,6 +471,14 @@ fn ours(target: Target, value: Option<f64>) {
         }
         Target::WrongGpuSr => larp_gpu::rr::wronggpu_sr::ask(value.map(|v| v >= 0.5)),
         Target::Hdr => larp_gpu::hdr::set_configured(value == Some(1.0)),
+        Target::HdrFix => larp_gpu::hdr::ask_fix(value.map(|v| v >= 0.5)),
+        Target::HdrPeakNits => larp_gpu::hdr::ask_peak_nits(value.map(|v| v as f32)),
+        Target::HdrPaperWhite => larp_gpu::hdr::ask_scene_white(value.map(|v| v as f32)),
+        Target::HdrUiWhite => larp_gpu::hdr::ask_ui_white(value.map(|v| v as f32)),
+        Target::HdrTonemap => larp_gpu::hdr::ask_tonemap(value.map(|v| v.round() as u32)),
+        Target::HdrBlackFloor => larp_gpu::hdr::ask_black_floor(value.map(|v| v as f32)),
+        Target::HdrContrast => larp_gpu::hdr::ask_contrast(value.map(|v| v as f32)),
+        Target::HdrSaturation => larp_gpu::hdr::ask_saturation(value.map(|v| v as f32)),
         Target::WeatherFix => crate::weatherfix::set(value.is_none_or(|v| v >= 0.5)),
         // Read once, at the first translation; the aim vignette by `apps/larp` through
         // [`screen_effect_kept`].
@@ -518,6 +547,14 @@ fn ours_status(target: Target) -> String {
         Target::RayReconstruction => larp_gpu::rr::status(),
         Target::WrongGpuSr => larp_gpu::rr::wronggpu_sr::status(),
         Target::NvapiCvv => larp_gpu::nvapi::status(),
+        Target::HdrFix
+        | Target::HdrPeakNits
+        | Target::HdrPaperWhite
+        | Target::HdrUiWhite
+        | Target::HdrTonemap
+        | Target::HdrBlackFloor
+        | Target::HdrContrast
+        | Target::HdrSaturation => larp_gpu::hdr::fix_status(),
         Target::UnlockUntested
         | Target::Language
         | Target::FirstPerson
@@ -1148,6 +1185,14 @@ unsafe fn get(block: *const u8, target: Target) -> Option<f64> {
             | Target::RayReconstruction
             | Target::WrongGpuSr
             | Target::Hdr
+            | Target::HdrFix
+            | Target::HdrPeakNits
+            | Target::HdrPaperWhite
+            | Target::HdrUiWhite
+            | Target::HdrTonemap
+            | Target::HdrBlackFloor
+            | Target::HdrContrast
+            | Target::HdrSaturation
         | Target::WeatherFix
             | Target::ScreenEffect(_)
             | Target::Language => None,
@@ -1202,6 +1247,14 @@ unsafe fn put(block: *mut u8, target: Target, v: f64) {
             | Target::RayReconstruction
             | Target::WrongGpuSr
             | Target::Hdr
+            | Target::HdrFix
+            | Target::HdrPeakNits
+            | Target::HdrPaperWhite
+            | Target::HdrUiWhite
+            | Target::HdrTonemap
+            | Target::HdrBlackFloor
+            | Target::HdrContrast
+            | Target::HdrSaturation
         | Target::WeatherFix
             | Target::ScreenEffect(_)
             | Target::Language => {}
